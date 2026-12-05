@@ -1,16 +1,13 @@
-# Catálogo com React Router
+# Buscador de Pokémon em React
 
-Aplicação de múltiplas páginas feita com React, Vite, React Router e Tailwind CSS.
+Aplicação feita com React, Vite e Tailwind CSS que consome a [PokeAPI](https://pokeapi.co/).
 
-## Rotas
+## Funcionalidades
 
-| Rota | Página |
-|---|---|
-| `/` | Home |
-| `/itens` | Listagem |
-| `/item/:id` | Detalhes |
-
-As páginas compartilham um `Layout` com NavBar fixa e rodapé, exibidas no lugar do `<Outlet />`.
+- Busca por nome ou número
+- Estados de carregamento, erro, sucesso e não encontrado
+- Botão para limpar a busca
+- Exemplo carregado ao abrir a página
 
 ## Como executar
 
@@ -21,10 +18,16 @@ npm run dev
 
 ## Reflexão
 
-### Qual a diferença entre o roteamento tradicional do HTML (vários arquivos .html) e o roteamento de uma SPA com React Router?
+### Por que o `useEffect` é o local ideal para chamadas de API?
 
-No **roteamento tradicional**, cada página é um documento HTML. Ao clicar em um link, o navegador faz uma nova requisição ao servidor, descarta a página atual e carrega a próxima do zero. O estado em JavaScript se perde, a menos que seja guardado em algum lugar.
+A renderização de um componente deve apenas calcular a interface. Uma chamada de API é um efeito colateral. Se ela fosse feita direto no corpo do componente, rodaria a cada renderização e, ao atualizar o estado, poderia gerar um ciclo infinito.
 
-Em uma **SPA**, o navegador carrega um único HTML. O React Router intercepta a navegação, altera a URL pela History API e troca apenas os componentes exibidos, sem recarregar a página. A navegação fica mais fluida, o estado pode ser mantido e partes como a NavBar não precisam ser carregadas novamente.
+O `useEffect` roda depois da renderização, e o array de dependências controla quando ele se repete. A função de cleanup permite cancelar uma requisição que não é mais necessária.
 
-A SPA também tem desvantagens: o carregamento inicial pode ser maior, ela depende de JavaScript, o SEO pode exigir cuidados extras e o servidor precisa devolver o `index.html` para qualquer rota, para que o acesso direto ou a atualização da página funcionem.
+Ele é indicado para buscas ligadas à exibição do componente, como a carga inicial. Quando a busca vem de uma ação do usuário, como o envio de um formulário, o melhor lugar é a própria função do evento. Este projeto usa os dois casos.
+
+### Como o `try/catch` e o `response.ok` nos ajudam a lidar com erros de rede e erros HTTP?
+
+O `fetch` só rejeita a Promise quando a requisição não se completa, como em uma falha de conexão. O `try/catch` captura esse caso quando usado com `await`.
+
+Respostas como 404 ou 500 não geram erro sozinhas. Por isso é preciso checar `response.ok`, que só é verdadeiro para status de 200 a 299, e lançar um erro para cair no `catch`. Neste projeto o 404 é tratado antes, para mostrar a tela de "não encontrado" em vez de um erro genérico.
