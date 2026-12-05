@@ -1,13 +1,10 @@
-# Buscador de Pokémon em React
+# Pokédex React
 
-Aplicação feita com React, Vite e Tailwind CSS que consome a [PokeAPI](https://pokeapi.co/).
+Projeto final (entrega parcial): uma Pokédex que consome a [PokeAPI](https://pokeapi.co/).
 
-## Funcionalidades
+## Tecnologias
 
-- Busca por nome ou número
-- Estados de carregamento, erro, sucesso e não encontrado
-- Botão para limpar a busca
-- Exemplo carregado ao abrir a página
+React, Vite, React Router, Tailwind CSS e Context API.
 
 ## Como executar
 
@@ -16,18 +13,40 @@ npm install
 npm run dev
 ```
 
+## Escopo
+
+Já implementado:
+
+- [x] Layout com Header, Footer e `Outlet`
+- [x] Páginas Home, Pokédex, Detalhes e Sobre
+- [x] Listagem e detalhes vindos da API
+- [x] Estados de carregamento e erro
+- [x] Tema claro e escuro salvo no `localStorage`
+
+Próximos passos:
+
+- [ ] Busca por nome
+- [ ] Paginação da lista
+- [ ] Favoritos
+- [ ] Deploy
+
+## Estrutura de pastas
+
+```
+src/
+├── components/  # peças reutilizáveis (Button, Card, Header, Footer, Layout)
+├── contexts/    # tema da aplicação
+├── hooks/       # useTheme e useRequisicao
+├── pages/       # uma tela para cada rota
+└── services/    # comunicação com a API
+```
+
 ## Reflexão
 
-### Por que o `useEffect` é o local ideal para chamadas de API?
+### Qual a importância de separar as páginas (`pages`) dos componentes reutilizáveis (`components`) e da lógica de API (`services`) em um projeto React que está crescendo?
 
-A renderização de um componente deve apenas calcular a interface. Uma chamada de API é um efeito colateral. Se ela fosse feita direto no corpo do componente, rodaria a cada renderização e, ao atualizar o estado, poderia gerar um ciclo infinito.
+Cada pasta passa a ter uma responsabilidade. As páginas representam as rotas e organizam a tela; os componentes são peças que podem ser usadas em várias páginas; os serviços concentram a comunicação com a API.
 
-O `useEffect` roda depois da renderização, e o array de dependências controla quando ele se repete. A função de cleanup permite cancelar uma requisição que não é mais necessária.
+Isso facilita encontrar o código e fazer mudanças. Se o endereço da API mudar, a alteração fica no serviço, sem mexer nas telas. Um ajuste no `Card` vale para todos os lugares que o usam. Também fica mais fácil testar as partes separadamente e trabalhar em equipe com menos conflitos.
 
-Ele é indicado para buscas ligadas à exibição do componente, como a carga inicial. Quando a busca vem de uma ação do usuário, como o envio de um formulário, o melhor lugar é a própria função do evento. Este projeto usa os dois casos.
-
-### Como o `try/catch` e o `response.ok` nos ajudam a lidar com erros de rede e erros HTTP?
-
-O `fetch` só rejeita a Promise quando a requisição não se completa, como em uma falha de conexão. O `try/catch` captura esse caso quando usado com `await`.
-
-Respostas como 404 ou 500 não geram erro sozinhas. Por isso é preciso checar `response.ok`, que só é verdadeiro para status de 200 a 299, e lançar um erro para cair no `catch`. Neste projeto o 404 é tratado antes, para mostrar a tela de "não encontrado" em vez de um erro genérico.
+Sem essa separação, os arquivos tendem a crescer, o código se repete e uma pequena mudança pode afetar várias partes do projeto.
