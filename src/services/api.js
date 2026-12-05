@@ -7,6 +7,6 @@ async function requisitar(caminho, signal) {
   return resposta.json()
 }
 
-export const listarPokemons = (signal) => requisitar('/pokemon?limit=24', signal)
+export const listarPokemons = (signal) => requisitar('/pokemon?limit=151', signal)
 
 export const buscarPokemon = (nome, signal) => requisitar(`/pokemon/${encodeURIComponent(nome)}`, signal)

@@ -1,40 +1,49 @@
 # Pokédex React
 
-Projeto final (entrega parcial): uma Pokédex que consome a [PokeAPI](https://pokeapi.co/).
+Aplicação web para consultar os 151 primeiros Pokémon, com busca, paginação, página de detalhes e tema claro ou escuro. Os dados vêm da [PokeAPI](https://pokeapi.co/).
+
+**Acesse online:** LINK_DO_DEPLOY
+
+## Telas
+
+| Desktop | Mobile |
+|---|---|
+| <img src="docs/desktop.png" alt="Pokédex no computador" width="600"> | <img src="docs/mobile.png" alt="Pokédex no celular" width="200"> |
+
+## Funcionalidades
+
+- Listagem com busca por nome e paginação
+- Página de detalhes por rota dinâmica
+- Estados de carregamento, erro e busca sem resultado
+- Tema claro e escuro salvo no `localStorage`
+- Layout responsivo
 
 ## Tecnologias
 
-React, Vite, React Router, Tailwind CSS e Context API.
+React, Vite, React Router, Tailwind CSS, Context API e PokeAPI.
 
-## Como executar
+## Como rodar localmente
+
+É preciso ter o Node.js instalado (versão 20.19 ou superior, ou 22.12 ou superior).
 
 ```bash
+git clone https://github.com/maickfiquene/pokedex-react.git
+cd pokedex-react
 npm install
 npm run dev
 ```
 
-## Escopo
+Para gerar a versão de produção: `npm run build`.
 
-Já implementado:
+## Deploy
 
-- [x] Layout com Header, Footer e `Outlet`
-- [x] Páginas Home, Pokédex, Detalhes e Sobre
-- [x] Listagem e detalhes vindos da API
-- [x] Estados de carregamento e erro
-- [x] Tema claro e escuro salvo no `localStorage`
-
-Próximos passos:
-
-- [ ] Busca por nome
-- [ ] Paginação da lista
-- [ ] Favoritos
-- [ ] Deploy
+O arquivo `vercel.json` (Vercel) e o `public/_redirects` (Netlify) direcionam todas as rotas para o `index.html`, para que links diretos não retornem 404.
 
 ## Estrutura de pastas
 
 ```
 src/
-├── components/  # peças reutilizáveis (Button, Card, Header, Footer, Layout)
+├── components/  # peças reutilizáveis
 ├── contexts/    # tema da aplicação
 ├── hooks/       # useTheme e useRequisicao
 ├── pages/       # uma tela para cada rota
@@ -43,10 +52,8 @@ src/
 
 ## Reflexão
 
-### Qual a importância de separar as páginas (`pages`) dos componentes reutilizáveis (`components`) e da lógica de API (`services`) em um projeto React que está crescendo?
+### Qual o impacto de ter um projeto documentado e publicado no seu portfólio como desenvolvedor? Por que o README é a primeira coisa que um recrutador lê?
 
-Cada pasta passa a ter uma responsabilidade. As páginas representam as rotas e organizam a tela; os componentes são peças que podem ser usadas em várias páginas; os serviços concentram a comunicação com a API.
+Um projeto publicado mostra que a pessoa consegue levar uma aplicação até o fim, e não apenas escrever trechos de código. Quem avalia pode usar o resultado no navegador, sem instalar nada. A documentação mostra cuidado e capacidade de comunicação, importantes no trabalho em equipe.
 
-Isso facilita encontrar o código e fazer mudanças. Se o endereço da API mudar, a alteração fica no serviço, sem mexer nas telas. Um ajuste no `Card` vale para todos os lugares que o usam. Também fica mais fácil testar as partes separadamente e trabalhar em equipe com menos conflitos.
-
-Sem essa separação, os arquivos tendem a crescer, o código se repete e uma pequena mudança pode afetar várias partes do projeto.
+O README costuma ser o primeiro contato porque o GitHub o exibe na página inicial do repositório. Em pouco tempo, ele permite entender o que o projeto faz, como ele é e quais tecnologias usa, e decidir se vale a pena olhar o código. Um repositório sem explicação exige mais esforço e pode ser ignorado.
