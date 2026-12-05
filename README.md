@@ -2,7 +2,7 @@
 
 Aplicação web para consultar os 151 primeiros Pokémon, com busca, paginação, página de detalhes e tema claro ou escuro. Os dados vêm da [PokeAPI](https://pokeapi.co/).
 
-**Acesse online:** LINK_DO_DEPLOY
+**Acesse online:** https://pokedex-react-o.netlify.app
 
 ## Telas
 
